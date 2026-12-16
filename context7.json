@@ -3,16 +3,18 @@
   "url": "https://context7.com/tamtamchik/json-deep-sort",
   "public_key": "pk_QlHk4oryApIHWteupSUUF",
   "projectTitle": "JSON Deep Sort",
-  "description": "A comprehensive utility for recursively sorting JSON objects by keys, producing deterministic output for clean git diffs, hashing, and comparison.",
+  "description": "A comprehensive utility for recursively sorting JSON objects by keys, producing consistently ordered output for clean git diffs and comparison.",
   "folders": [],
   "excludeFolders": ["src", "test"],
   "excludeFiles": [],
   "rules": [
     "Pass sortPrimitiveArrays=true as the third argument to sort primitive arrays; by default only object keys are sorted and array order is preserved",
-    "Pass false as the second argument for descending order",
-    "sort() returns a new structure without mutating the input; Date, RegExp, Map, Set and other non-plain objects are returned untouched",
+    "Pass false as the second argument for descending order; integer-like keys such as \"1\" and \"10\" stay in ascending numeric order because of JavaScript property enumeration",
+    "sort() returns a new structure without mutating the input; Date, RegExp, Error, Map, Set, Promise, functions and iterables keep their reference; class instances are rebuilt as plain objects from their own enumerable keys",
     "Expect arrays containing null or undefined to keep their order even with sortPrimitiveArrays=true",
     "Expect mixed-type primitive arrays to keep their order; only same-type arrays are sorted",
-    "Expect string keys to be compared with localeCompare and symbol keys to be placed after string keys"
+    "Expect string keys and strings in arrays to be compared with localeCompare, so their order can depend on the runtime locale; symbol keys are placed after string keys",
+    "Do not use the output for cryptographic canonicalization or signatures; use an RFC 8785 (JCS) implementation for that",
+    "Pass only acyclic data; circular references and very deep inputs throw RangeError from call stack overflow"
   ]
 }
